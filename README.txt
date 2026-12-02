@@ -1,10 +1,23 @@
-P2P EXCHANGE - PWA STARTER
+P2P EXCHANGE DEMO — VERSION 0.2
 
-Included: Turkish/English language selector, dark green UI, USDT offer list, fiat filters (AZN/TRY/USD/EUR), local offer creation and local test orders.
+This is a front-end-only PWA prototype intended for interface testing and demonstration.
 
-IMPORTANT LIMITATIONS:
-This is a front-end starter, NOT a live exchange. It has no server, user accounts, shared marketplace, chat, identity checks, payment verification, crypto wallet integration, escrow, or admin tools. Offers/orders are saved only in the current browser on this device. Do not use it to accept real payments or send USDT.
+FEATURES
+- Azerbaijani, Turkish, and English interface
+- Responsive dark-green marketplace UI
+- USDT buy/sell offer browsing
+- AZN, TRY, USD, and EUR currency filters
+- Bank transfer and cash payment-method filters
+- Local demo offer creation with price and limits
+- Local demo profile
+- Local demo order creation, cancellation, and completion states
+- Clearly labelled fictional demo balance
+- PWA manifest and service worker for installability/offline shell
 
-To install as a home-screen web app, publish the folder to an HTTPS host first. Then open the hosted URL in Safari on iPhone, tap Share, then Add to Home Screen. Android: open in Chrome, menu, Install app / Add to Home screen.
+IMPORTANT SAFETY AND TECHNICAL LIMITATIONS
+This is NOT a live cryptocurrency exchange and must not be used to accept real payments or send USDT. It has no backend, authentication, shared database, payment verification, wallet integration, escrow, dispute resolution, KYC, fraud monitoring, or admin moderation. All profile, balance, offer, and order data is stored only in the current browser's local storage on the current device. Demo order status buttons only change local interface state and do not represent a real transaction or proof of payment.
 
-A real multi-user P2P marketplace needs a secure backend/database, authentication, moderation and fraud controls, legal review for target countries, and security testing. Native App Store distribution requires Apple Developer Program membership. No Apple fee is needed just to test this web starter after hosting.
+A real multi-user marketplace requires a properly secured backend, database, authentication, audited transaction workflows, legal/compliance review in each target jurisdiction, operational monitoring, and independent security testing. Do not collect identity documents or payment credentials in this prototype.
+
+GITHUB PAGES
+Upload the contents of this folder to the repository root and enable GitHub Pages from the main branch / (root). The site may take a few minutes to deploy. On iPhone Safari, open the published HTTPS URL, tap Share, then Add to Home Screen.

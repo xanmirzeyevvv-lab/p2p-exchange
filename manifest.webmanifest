@@ -1,17 +1,1 @@
-{
-  "name": "P2P Exchange",
-  "short_name": "P2P Exchange",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#07110d",
-  "theme_color": "#07110d",
-  "description": "USDT peer-to-peer marketplace starter",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"P2P Exchange Demo","short_name":"P2P Demo","start_url":"./","scope":"./","display":"standalone","background_color":"#07130f","theme_color":"#07130f","description":"A local-only P2P marketplace prototype for testing.","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
