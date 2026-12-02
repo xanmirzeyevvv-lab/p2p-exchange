@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07110d">
+<meta name="description" content="P2P Exchange - USDT peer-to-peer marketplace">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>P2P Exchange</title>
+<style>
+:root{color-scheme:dark;--bg:#07110d;--panel:#101c16;--panel2:#14251b;--line:#263a2d;--green:#18c77a;--muted:#9aada1;--red:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f8f4;font:15px system-ui,-apple-system,sans-serif}
+header{position:sticky;top:0;background:#07110df2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;z-index:2}
+.brand{font-weight:850;letter-spacing:.3px}.brand span{color:var(--green)}select,button,input{font:inherit}
+select,input{background:#0b1710;color:#f3f8f4;border:1px solid var(--line);border-radius:11px;padding:11px}
+main{max-width:720px;margin:auto;padding:16px 14px 92px}.hero{padding:18px 2px 12px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.2px}.hero h1{font-size:27px;line-height:1.15;margin:8px 0}.muted{color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.toolbar select{flex:1;min-width:110px}
+.tabs{display:flex;background:var(--panel);padding:4px;border-radius:13px;gap:4px}.tabs button{flex:1;background:transparent;color:var(--muted);border:0;padding:11px;border-radius:10px;font-weight:750}.tabs button.active{background:var(--green);color:#032012}
+.offer{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}.offer-top{display:flex;justify-content:space-between;gap:8px}.price{font-size:21px;font-weight:850;margin:12px 0 3px}.pill{font-size:11px;color:var(--green);border:1px solid #1b704a;border-radius:30px;padding:4px 8px}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 0}.action{background:var(--green);color:#032012;border:0;border-radius:11px;padding:11px 15px;font-weight:850}.secondary{background:var(--panel2);color:#eaf5ed;border:1px solid var(--line);border-radius:11px;padding:11px 15px;font-weight:700}.full{width:100%}.section{margin:22px 0}.section h2{font-size:17px}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select{width:100%}.notice{border:1px solid #6a5420;background:#241e0e;color:#f4d98c;border-radius:12px;padding:12px;font-size:12px;line-height:1.45;margin:15px 0}.empty{text-align:center;padding:28px;color:var(--muted)}nav{position:fixed;bottom:0;left:0;right:0;background:#09140df5;border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));z-index:3}nav button{flex:1;max-width:220px;background:transparent;color:var(--muted);border:0;padding:8px;font-size:12px}nav button.active{color:var(--green)}.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="brand">P2P <span>EXCHANGE</span></div><select id="language" aria-label="Language"><option value="tr">🇹🇷 Türkçe</option><option value="en">🇬🇧 English</option></select></header>
+<main>
+<section id="market">
+ <div class="hero"><div class="eyebrow">USDT • PEER TO PEER</div><h1 data-i="headline">Kullanıcıdan kullanıcıya P2P</h1><div class="muted" data-i="subhead">Teklifleri karşılaştır, sana uygun olanı seç.</div></div>
+ <div class="tabs"><button id="buyTab" class="active" data-i="buy">Satın Al</button><button id="sellTab" data-i="sell">Sat</button></div>
+ <div class="toolbar"><select id="currency"><option>AZN</option><option>TRY</option><option>USD</option><option>EUR</option></select><select id="payment"><option value="all" data-i="allPayments">Tüm ödeme yöntemleri</option><option>Bank transfer</option><option>Cash</option></select></div>
+ <div id="offers"></div>
+ <div class="notice" data-i="risk">Uyarı: Bu sürüm test arayüzüdür. Gerçek ödeme, USDT transferi, emanet (escrow) veya kullanıcılar arası senkronizasyon yapmaz. Ödeme yapmadan önce karşı tarafı bağımsız doğrula.</div>
+</section>
+<section id="create" class="hidden">
+ <div class="hero"><div class="eyebrow">P2P EXCHANGE</div><h1 data-i="newOffer">Yeni teklif oluştur</h1><div class="muted" data-i="createSub">Alış veya satış teklifini gir.</div></div>
+ <div class="field"><label data-i="type">Teklif türü</label><select id="newType"><option value="buy" data-i="buy">Satın Al</option><option value="sell" data-i="sell">Sat</option></select></div>
+ <div class="field"><label data-i="priceLabel">Fiyat (1 USDT için)</label><input id="newPrice" type="number" min="0.01" step="0.01" placeholder="1.70"></div>
+ <div class="field"><label data-i="limit">İşlem limiti</label><input id="newLimit" placeholder="100 - 1000 AZN"></div>
+ <div class="field"><label data-i="method">Ödeme yöntemi</label><select id="newMethod"><option>Bank transfer</option><option>Cash</option></select></div>
+ <button class="action full" id="publish" data-i="publish">Teklifi yayınla</button>
+ <p class="small" data-i="localOnly">Bu örnek teklifi yalnızca bu cihazda saklar; diğer kullanıcılara yayınlamaz.</p>
+</section>
+<section id="orders" class="hidden"><div class="hero"><h1 data-i="ordersTitle">Siparişlerim</h1><p class="muted" data-i="ordersSub">Oluşturduğun test siparişleri.</p></div><div id="orderList" class="empty"></div></section>
+<section id="profile" class="hidden"><div class="hero"><h1 data-i="profileTitle">Profil</h1><p class="muted" data-i="profileSub">Uygulama tercihleri.</p></div><div class="offer"><b data-i="language">Dil</b><p class="small" data-i="languageSub">Türkçe veya English seçebilirsin.</p><select id="language2"><option value="tr">🇹🇷 Türkçe</option><option value="en">🇬🇧 English</option></select></div><div class="offer"><b>P2P Exchange</b><p class="small">Version 0.1 • PWA starter</p></div></section>
+</main>
+<nav><button class="active" data-page="market">⌂ <span data-i="market">Pazar</span></button><button data-page="create">＋ <span data-i="createNav">Teklif</span></button><button data-page="orders">▤ <span data-i="ordersNav">Sipariş</span></button><button data-page="profile">◉ <span data-i="profileNav">Profil</span></button></nav>
+<script src="app.js"></script>
+</body></html>
